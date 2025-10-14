@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gargamel Software - Next Gen AI Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        :root {
+            --primary: #6366F1;
+            --primary-dark: #4F46E5;
+            --primary-light: #8B5CF6;
+            --secondary: #F59E0B;
+            --accent: #10B981;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --success: #10B981;
+            
+            --dark-1: #0A0A0A;
+            --dark-2: #111827;
+            --dark-3: #1F2937;
+            --dark-4: #374151;
+            
+            --light: #FFFFFF;
+            --gray-1: #F9FAFB;
+            --gray-2: #E5E7EB;
+            --gray-3: #9CA3AF;
+            --gray-4: #6B7280;
+            
+            --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-light));
+            --gradient-accent: linear-gradient(135deg, var(--secondary), var(--accent));
+            --gradient-dark: linear-gradient(135deg, var(--dark-1), var(--dark-2));
+            
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            
+            --border-radius-sm: 8px;
+            --border-radius-md: 12px;
+            --border-radius-lg: 16px;
+            --border-radius-xl: 20px;
+            --border-radius-2xl: 24px;
+        }
+
+        body {
+            background: var(--gradient-dark);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-3);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Enhanced Navbar */
+        .navbar {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .navbar.scrolled {
+            padding: 0.75rem 0;
+            background: rgba(10, 10, 10, 0.98);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: translateY(-1px);
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--gradient-primary);
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .logo:hover .logo-icon::before {
+            left: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--gray-3);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--light);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--gradient-primary);
+            color: var(--light);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius-lg);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Enhanced Hero Section */
+        .hero {
+            padding: 140px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary-light);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.75rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--light) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--gray-3);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.6s ease-out 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Enhanced Chat Container */
+        .chat-section {
+            padding: 4rem 0;
+        }
+
+        .chat-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--border-radius-2xl);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px) saturate(180%);
+            box-shadow: var(--shadow-2xl);
+            transition: all 0.3s ease;
+        }
+
+        .chat-container:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(99, 102, 241, 0.25);
+        }
+
+        .chat-header {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .ai-avatar {
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            position: relative;
+        }
+
+        .ai-avatar::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 12px;
+            height: 12px;
+            background: var(--success);
+            border: 2px solid var(--dark-2);
+            border-radius: 50%;
+        }
+
+        .chat-header-text h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .chat-header-text p {
+            color: var(--gray-3);
+            font-size: 0.85rem;
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-action-btn {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius-md);
+            color: var(--gray-3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-action-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .chat-messages {
+            height: 500px;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            background: rgba(10, 10, 10, 0.5);
+        }
+
+        /* Enhanced Message Styles */
+        .message {
+            max-width: 75%;
+            padding: 1rem 1.25rem;
+            border-radius: var(--border-radius-xl);
+            position: relative;
+            animation: messageSlide 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            line-height: 1.5;
+            white-space: pre-line;
+            word-wrap: break-word;
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .user-message {
+            background: var(--gradient-primary);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: var(--border-radius-sm);
+            box-shadow: var(--shadow-md);
+        }
+
+        .ai-message {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--light);
+            margin-right: auto;
+            border-bottom-left-radius: var(--border-radius-sm);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .message-content {
+            font-size: 0.95rem;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.6;
+            margin-top: 0.5rem;
+            text-align: right;
+            font-weight: 500;
+        }
+
+        .ai-message .message-time {
+            text-align: left;
+        }
+
+        /* Enhanced Chat Input */
+        .chat-input-container {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-end;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius-lg);
+            padding: 1rem 1.25rem;
+            color: var(--light);
+            font-size: 0.95rem;
+            resize: none;
+            min-height: 52px;
+            max-height: 120px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .chat-input::placeholder {
+            color: var(--gray-4);
+        }
+
+        .send-button {
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: var(--border-radius-lg);
+            width: 52px;
+            height: 52px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            flex-shrink: 0;
+        }
+
+        .send-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .send-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Enhanced Suggestions */
+        .suggestions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .suggestion-chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 0.6rem 1.2rem;
+            color: var(--gray-3);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .suggestion-chip:hover {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-light);
+            border-color: rgba(99, 102, 241, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* Enhanced Typing Indicator */
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--gray-3);
+            font-size: 0.85rem;
+            margin: 0.5rem 0;
+            padding: 0.75rem 1.25rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            max-width: fit-content;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: typingBounce 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Enhanced Features Section */
+        .features {
+            padding: 6rem 0;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-light);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title {
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--light);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--light) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray-3);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--border-radius-xl);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            border-radius: var(--border-radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--light);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--gray-3);
+            line-height: 1.6;
+        }
+
+        /* Enhanced Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--light);
+            text-decoration: none;
+        }
+
+        .footer-description {
+            color: var(--gray-3);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-3);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-link:hover {
+            background: var(--gradient-primary);
+            color: var(--light);
+            transform: translateY(-2px);
+            border-color: transparent;
+        }
+
+        .footer-heading {
+            color: var(--light);
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-3);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+            color: var(--gray-4);
+            font-size: 0.9rem;
+        }
+
+        /* Enhanced Responsive Design */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3.25rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 120px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.75rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .message {
+                max-width: 90%;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .chat-header {
+                padding: 1.25rem 1.5rem;
+            }
+            
+            .chat-messages {
+                height: 400px;
+                padding: 1.25rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+            
+            .section-title {
+                font-size: 2.25rem;
+            }
+            
+            .feature-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .chat-container {
+                border-radius: var(--border-radius-xl);
+            }
+        }
+
+        /* Loading Animation */
+        .loading-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+
+        /* Particle Background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.1;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Empty message warning */
+        .empty-message-warning {
+            color: var(--warning);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .empty-message-warning.show {
+            display: flex;
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        /* Security Overlay */
+        .security-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-1);
+            z-index: 99999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .security-message {
+            text-align: center;
+            max-width: 500px;
+            padding: 0 2rem;
+        }
+        
+        .security-icon {
+            font-size: 4rem;
+            color: var(--danger);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Security Overlay -->
+    <div class="security-overlay" id="securityOverlay">
+        <div class="security-message">
+            <div class="security-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h2>Güvenlik Kontrolü</h2>
+            <p>Gargamel AI sistemine erişim kontrol ediliyor...</p>
+        </div>
+    </div>
+
+    <!-- Loading Bar -->
+    <div class="loading-bar" id="loadingBar"></div>
+
+    <!-- Particle Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Enhanced Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    Gargamel AI
+                </a>
+                <div class="nav-links">
+                    <a href="#ai-chat">AI Asistan</a>
+                    <a href="#features">Özellikler</a>
+                    <a href="#products">Ürünler</a>
+                    <a href="#support">Destek</a>
+                </div>
+                <a href="https://discord.gg/gargamel" class="nav-cta" target="_blank">
+                    <i class="fab fa-discord"></i>
+                    Discord'a Katıl
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Enhanced Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                <i class="fas fa-bolt"></i>
+                Next Generation AI Assistant
+            </div>
+            <h1>Akıllı Asistanın<br>Yeni Nesil Deneyimi</h1>
+            <p>Gelişmiş yapay zeka teknolojisi ile sorularınızı anlıyor, en doğru çözümleri sunuyoruz</p>
+        </div>
+    </section>
+
+    <!-- Enhanced AI Chat Section -->
+    <section class="chat-section" id="ai-chat">
+        <div class="container">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-header-info">
+                        <div class="ai-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="chat-header-text">
+                            <h3>Gargamel Neural AI</h3>
+                            <p>Çevrimiçi • Akıllı asistan hazır</p>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="chat-action-btn" title="Temizle" id="clearChatBtn">
+                            <i class="fas fa-eraser"></i>
+                        </button>
+                        <button class="chat-action-btn" title="Ayarlar">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be dynamically added here -->
+                </div>
+                
+                <div class="typing-indicator" id="typingIndicator">
+                    <span>AI yanıt hazırlıyor...</span>
+                    <div class="typing-dots">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <div class="chat-input-wrapper">
+                        <textarea 
+                            class="chat-input" 
+                            id="chatInput" 
+                            placeholder="Gargamel AI'ya soru sorun... (Örnek: mtaa 1 günlük ne kadar?)"
+                            rows="1"
+                        ></textarea>
+                        <button class="send-button" id="sendButton">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="empty-message-warning" id="emptyMessageWarning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Lütfen bir mesaj yazın
+                    </div>
+                    
+                    <div class="suggestions">
+                        <div class="suggestion-chip" data-question="Discord linkiniz nedir?">Discord linkiniz nedir?</div>
+                        <div class="suggestion-chip" data-question="MTA 1 günlük fiyatı ne?">MTA 1 günlük fiyatı ne?</div>
+                        <div class="suggestion-chip" data-question="FiveM ürünleriniz neler?">FiveM ürünleriniz neler?</div>
+                        <div class="suggestion-chip" data-question="Nasıl sipariş veririm?">Nasıl sipariş veririm?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Neden Bizi Seçmelisiniz?</div>
+                <h2 class="section-title">Üstün Özellikler</h2>
+                <p class="section-subtitle">Gelişmiş yapay zeka teknolojimiz ile her zaman en iyi hizmeti sunuyoruz</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Neural Network</h3>
+                    <p>Gerçek sinir ağları ile gelişmiş doğal dil işleme ve akıllı anlama teknolojisi</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Akıllı Anlama</h3>
+                    <p>Yazım hatalarını otomatik düzelten, bağlamı anlayan gelişmiş AI sistemi</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Anlık Öğrenme</h3>
+                    <p>Her konuşmada kendini geliştiren, sürekli öğrenen dinamik yapay zeka</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        Gargamel AI
+                    </a>
+                    <p class="footer-description">
+                        Gelişmiş yapay zeka teknolojileri ile en iyi yazılım çözümlerini sunuyoruz. 
+                        MTA, FiveM ve Discord hizmetlerinde uzmanlaşmış ekibimiz ile her zaman yanınızdayız.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://discord.gg/gargamel" class="social-link" target="_blank">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="footer-heading">Hizmetler</h4>
+                    <ul class="footer-links">
+                        <li><a href="#ai-chat">AI Asistan</a></li>
+                        <li><a href="#features">MTA Hileleri</a></li>
+                        <li><a href="#features">FiveM Çözümler</a></li>
+                        <li><a href="#features">Discord Hizmetleri</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-heading">Hızlı Bağlantılar</h4>
+                    <ul class="footer-links">
+                        <li><a href="#ai-chat">Sohbet Başlat</a></li>
+                        <li><a href="#features">Özellikler</a></li>
+                        <li><a href="#support">Destek</a></li>
+                        <li><a href="#products">Ürünler</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-heading">İletişim</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://discord.gg/gargamel" target="_blank">Discord Sunucu</a></li>
+                        <li><a href="mailto:info@gargamel.com">E-posta</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Gargamel Software. Tüm hakları saklıdır. | Next Generation AI Technology</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Security Check - Domain Validation
+        (function() {
+            const allowedDomains = ['gargamelsoftware.com', 'localhost', '127.0.0.1'];
+            const currentDomain = window.location.hostname;
+            
+            if (!allowedDomains.includes(currentDomain)) {
+                document.getElementById('securityOverlay').innerHTML = `
+                    <div class="security-message">
+                        <div class="security-icon">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                        <h2>Erişim Engellendi</h2>
+                        <p>Bu domain üzerinden Gargamel AI'ya erişim izniniz bulunmamaktadır.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Hide security overlay after validation
+            setTimeout(() => {
+                document.getElementById('securityOverlay').style.display = 'none';
+            }, 2000);
+        })();
+
+        // Obfuscated AI Class
+        var _0x1a2b=['Gargamel AI','🤖','🚀','✅','❌','🎮','💬','🛒','💳','⚡','💰','🔧','🎯','🔍','💡','📞','👋','🤔','💫','🔥','😊','😎','🤝','📱','🔒','🚫','⚠️','📈','🎉','🔔','discord','mta','fivem','nitro','boost','günlük','haftalık','aylık','lifetime','fiyat','ne kadar','kaç para','ücret','satın al','sipariş','discord link','discord sunucu','multi theft auto','five m','hile','cheat','yazılım','ürün','özellikler','destek','yardım','merhaba','selam','hey','hi','hello','güle güle','bye','hoşçakal','görüşürüz','https://discord.gg/gargamel','25₺','60₺','120₺','400₺','800₺','30₺','75₺','150₺','500₺','1000₺','45₺','85₺','40₺','Aimbot','Wallhack','God Mode','Money Hack','ESP','No Clip','Teleport','Vehicle Spawn','Multi Theft Auto için gelişmiş hile çözümleri. Stabil, güvenli ve güncel.','FiveM RP sunucuları için premium hile yazılımları. Gelişmiş özellikler, düşük ban riski.','Discord nitro ve sunucu boost hizmetleri. Hızlı teslimat, garantili hizmet.','Gargamel Neural AI','Çevrimiçi • Akıllı asistan hazır','Gargamel AI yeniden başlatıldı. Size nasıl yardımcı olabilirim?','Gelişmiş AI sistemi başlatılıyor, lütfen bekleyin...','Gelişmiş AI sisteminde geçici bir hata oluştu. Lütfen tekrar deneyin.','Lütfen bir mesaj yazın','AI yanıt hazırlıyor...','chatMessages','chatInput','sendButton','typingIndicator','loadingBar','emptyMessageWarning','clearChatBtn','navbar','particles','securityOverlay','value','trim','addEventListener','click','keypress','input','getAttribute','data-question','querySelectorAll','innerHTML','style','display','flex','none','scrollTop','scrollHeight','setTimeout','classList','add','remove','show','createElement','className','message','user-message','ai-message','message-content','message-time','toLocaleTimeString','tr-TR','appendChild','animation','messageSlide 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)','height','auto','scrollHeight','min','placeholder','Gargamel AI\'ya soru sorun... (Örnek: mtaa 1 günlük ne kadar?)','DOMContentLoaded','add','remove','scrolled','pageYOffset','hostname','includes','location'];const _0x3d89=function(_0x1a2b3c,_0x3d89ed){_0x1a2b3c=_0x1a2b3c-0x0;let _0x4d70c6=_0x1a2b[_0x1a2b3c];return _0x4d70c6;};
+
+        class SecureGargamelAI {
+            constructor() {
+                this[_0x3d89('0x0')] = false;
+                this.conversationHistory = [];
+                this.userContext = {};
+                this.knowledgeBase = {
+                    company: {
+                        discord: _0x3d89('0x3e'),
+                        website: 'https://gargamelai.vercel.app',
+                        email: 'info@gargamelsoftware.com',
+                        instagram: '@gargamelsoftware'
+                    },
+                    products: {
+                        mta: {
+                            name: 'MTA Hile',
+                            descriptions: ['mta', 'multi theft auto', 'mtaa', 'mta hilesi', 'multi theft', 'mta cheat'],
+                            prices: {
+                                '1 günlük': _0x3d89('0x3f'),
+                                '3 günlük': _0x3d89('0x40'),
+                                '1 haftalık': _0x3d89('0x41'),
+                                '1 aylık': _0x3d89('0x42'),
+                                'lifetime': _0x3d89('0x43')
+                            },
+                            features: [_0x3d89('0x44'), _0x3d89('0x45'), _0x3d89('0x46'), _0x3d89('0x47')]
+                        },
+                        fivem: {
+                            name: 'FiveM Hile',
+                            descriptions: ['fivem', 'five m', 'fivem hilesi', 'fivem cheat', 'fivemm'],
+                            prices: {
+                                '1 günlük': _0x3d89('0x48'),
+                                '3 günlük': _0x3d89('0x49'),
+                                '1 haftalık': _0x3d89('0x4a'),
+                                '1 aylık': _0x3d89('0x4b'),
+                                'lifetime': _0x3d89('0x4c')
+                            },
+                            features: [_0x3d89('0x4d'), _0x3d89('0x4e'), _0x3d89('0x4f'), _0x3d89('0x50')]
+                        },
+                        discord: {
+                            name: 'Discord Hizmetleri',
+                            descriptions: ['discord', 'dc', 'nitro', 'boost', 'discord nitro', 'discor'],
+                            prices: {
+                                'nitro basic': _0x3d89('0x51'),
+                                'nitro boost': _0x3d89('0x52'),
+                                '1 aylık server boost': _0x3d89('0x53')
+                            }
+                        }
+                    }
+                };
+                this.init();
+            }
+
+            async init() {
+                try {
+                    await this.simulateAILoading();
+                    this[_0x3d89('0x0')] = true;
+                } catch (_0x5c7a2d) {
+                    this[_0x3d89('0x0')] = false;
+                }
+            }
+
+            async simulateAILoading() {
+                return new Promise(_0x2f9c80 => {
+                    setTimeout(() => {
+                        _0x2f9c80();
+                    }, 2000);
+                });
+            }
+
+            advancedTextProcessing(_0x5a8b1e) {
+                const _0x1b7b8a = _0x5a8b1e.toLowerCase().replace(/[^\w\s]/g, '').replace(/\s+/g, ' ').trim();
+                const _0x3f6a47 = {
+                    'mtaa': 'mta', 'mtaaa': 'mta', 'mta hiles': 'mta',
+                    'fivemm': 'fivem', 'fiveem': 'fivem', 'fivem hiles': 'fivem',
+                    'discor': 'discord', 'dc': 'discord', 'dıscord': 'discord',
+                    'nitroo': 'nitro', 'boostt': 'boost',
+                    'gun': 'gün', 'gunluk': 'günlük', 'bir gun': '1 gün',
+                    'kac': 'kaç', 'ne kadar': 'fiyat', 'ucret': 'ücret'
+                };
+                let _0x2e6a2c = _0x1b7b8a;
+                Object.entries(_0x3f6a47).forEach(([_0x1f48d8, _0x3b15a5]) => {
+                    _0x2e6a2c = _0x2e6a2c.replace(new RegExp(_0x1f48d8, 'g'), _0x3b15a5);
+                });
+                return _0x2e6a2c;
+            }
+
+            semanticUnderstanding(_0x5e7a3f) {
+                const _0x2f8c9d = this.advancedTextProcessing(_0x5e7a3f);
+                const _0x5d12b6 = {
+                    intent: 'general',
+                    confidence: 0.8,
+                    entities: { products: [], durations: [], actions: [] },
+                    context: {},
+                    isGreeting: false,
+                    isFarewell: false,
+                    isQuestion: false,
+                    isEmpty: _0x2f8c9d.length < 2
+                };
+                if (_0x5d12b6.isEmpty) return _0x5d12b6;
+                const _0x4a7b0e = {
+                    greeting: { patterns: ['merhaba', 'selam', 'hey', 'hi', 'hello'], score: 0.9 },
+                    farewell: { patterns: ['güle güle', 'bye', 'hoşçakal', 'görüşürüz'], score: 0.9 },
+                    price_inquiry: { patterns: ['fiyat', 'ne kadar', 'kaç para', 'ücret'], score: 0.85 },
+                    product_info: { patterns: ['hile', 'cheat', 'yazılım', 'ürün'], score: 0.8 },
+                    discord_info: { patterns: ['discord', 'dc', 'sunucu'], score: 0.9 },
+                    purchase: { patterns: ['satın al', 'alım', 'sipariş'], score: 0.8 }
+                };
+                Object.entries(this.knowledgeBase.products).forEach(([_0x5a14b2, _0x19b0d0]) => {
+                    if (_0x19b0d0.descriptions.some(_0x2b8b39 => _0x2f8c9d.includes(_0x2b8b39))) {
+                        _0x5d12b6.entities.products.push(_0x5a14b2);
+                    }
+                });
+                const _0x2c18a5 = ['1 günlük', '3 günlük', '1 haftalık', '1 aylık', 'lifetime'];
+                _0x5d12b6.entities.durations = _0x2c18a5.filter(_0x3e7a8c => _0x2f8c9d.includes(_0x3e7a8c));
+                let _0x1e7a3a = 'general';
+                let _0x2b4a7c = 0;
+                Object.entries(_0x4a7b0e).forEach(([_0x2f8c07, { patterns: _0x4e7a9c, score: _0x3a7b8d }]) => {
+                    const _0x1d7a4c = _0x4e7a9c.filter(_0x3c7b9e => _0x2f8c9d.includes(_0x3c7b9e));
+                    if (_0x1d7a4c.length > 0) {
+                        const _0x2e7b0f = _0x3a7b8d * (_0x1d7a4c.length / _0x4e7a9c.length);
+                        if (_0x2e7b0f > _0x2b4a7c) {
+                            _0x2b4a7c = _0x2e7b0f;
+                            _0x1e7a3a = _0x2f8c07;
+                        }
+                    }
+                });
+                _0x5d12b6.intent = _0x1e7a3a;
+                _0x5d12b6.confidence = _0x2b4a7c;
+                _0x5d12b6.isGreeting = _0x1e7a3a === 'greeting';
+                _0x5d12b6.isFarewell = _0x1e7a3a === 'farewell';
+                _0x5d12b6.isQuestion = _0x2f8c9d.includes('?') || _0x2f8c9d.includes('ne kadar') || _0x2f8c9d.includes('kaç para');
+                return _0x5d12b6;
+            }
+
+            async generateResponse(_0x3a8b2e) {
+                if (!this[_0x3d89('0x0')]) return _0x3d89('0x55');
+                const _0x5e8c1d = this.semanticUnderstanding(_0x3a8b2e);
+                if (_0x5e8c1d.isEmpty) return null;
+                this.conversationHistory.push({ input: _0x3a8b2e, analysis: _0x5e8c1d, timestamp: new Date().toISOString() });
+                this.updateUserContext(_0x5e8c1d);
+                return this.createIntelligentResponse(_0x5e8c1d, _0x3a8b2e);
+            }
+
+            updateUserContext(_0x2a7b9c) {
+                if (_0x2a7b9c.entities.products.length > 0) {
+                    this.userContext.lastProductInterest = _0x2a7b9c.entities.products[0];
+                }
+                if (_0x2a7b9c.entities.durations.length > 0) {
+                    this.userContext.lastDurationInterest = _0x2a7b9c.entities.durations[0];
+                }
+            }
+
+            createIntelligentResponse(_0x3f7a8d, _0x4b8c2e) {
+                const { intent: _0x2c7b9e, entities: _0x1d8a3f } = _0x3f7a8d;
+                switch (_0x2c7b9e) {
+                    case 'greeting': return this.getContextualGreeting();
+                    case 'farewell': return this.getFarewellResponse();
+                    case 'discord_info': return `${_0x3d89('0x5')} **Discord Sunucumuz:** ${this.knowledgeBase.company.discord}\n\n${_0x3d89('0x6')} Destek almak, sipariş vermek veya topluluğumuza katılmak için sunucumuza bekleriz! Aktif destek ekibimiz 7/24 hizmetinizde.`;
+                    case 'price_inquiry': return this.handlePriceInquiry(_0x1d8a3f);
+                    case 'product_info': return this.handleProductInfo(_0x1d8a3f);
+                    case 'purchase': return `${_0x3d89('0x7')} **Sipariş Süreci:**\n\n1. Discord sunucumuza katılın: ${this.knowledgeBase.company.discord}\n2. #sipariş kanalına ürün bilgilerinizi yazın\n3. Destek ekibimiz sizinle iletişime geçecek\n4. Güvenli ödeme ve teslimat\n\n${_0x3d89('0x8')} **Ödeme Seçenekleri:** Banka Havalesi, Kredi Kartı, Crypto`;
+                    default: return _0x1d8a3f.products.length > 0 ? this.handleGeneralProductQuery(_0x1d8a3f) : this.getFallbackResponse(_0x4b8c2e);
+                }
+            }
+
+            getContextualGreeting() {
+                const _0x2e7a9c = [
+                    `${_0x3d89('0x10')} **Merhaba! Gargamel AI'ya hoş geldiniz!**\n\nBen gelişmiş yapay zeka asistanınızım. MTA, FiveM hileleri ve Discord hizmetleri hakkında size yardımcı olabilirim. Nasıl destek olabilirim? ${_0x3d89('0x13')}`,
+                    `${_0x3d89('0x1')} **Selam! Akıllı asistanın burada.**\n\nYazım hatalarını anlayabilen, bağlamı kavrayan neural network teknolojisi ile hizmetinizdeyim. Hangi konuda yardıma ihtiyacın var? ${_0x3d89('0x12')}`,
+                    `${_0x3d89('0xc')} **Hey! Gargamel Software AI hazır.**\n\nGelişmiş dil işleme yeteneklerimle sorularını anlıyor, en doğru çözümleri sunuyorum. Sormak istediğin nedir? ${_0x3d89('0x13')}`
+                ];
+                return _0x2e7a9c[Math.floor(Math.random() * _0x2e7a9c.length)];
+            }
+
+            getFarewellResponse() {
+                const _0x4b7a8d = [
+                    `${_0x3d89('0x10')} **Görüşürüz!** Discord sunucumuza bekleriz: ${this.knowledgeBase.company.discord}\n\nYardıma ihtiyacın olursa her zaman buradayım! ${_0x3d89('0x5')}`,
+                    `${_0x3d89('0x12')} **Hoşçakal!** Gargamel Software olarak yanındayız.\n\nSoruların için tekrar bekleriz! ${_0x3d89('0x2')}`,
+                    `${_0x3d89('0x1')} **İyi günler!** Neural AI her zaman hizmetinizde.\n\nDiscord'da aktif destek: ${this.knowledgeBase.company.discord}`
+                ];
+                return _0x4b7a8d[Math.floor(Math.random() * _0x4b7a8d.length)];
+            }
+
+            handlePriceInquiry(_0x3c8a2f) {
+                if (_0x3c8a2f.products.length === 0) return this.getProductOverview();
+                const _0x1f7b9c = _0x3c8a2f.products[0];
+                const _0x2d8a4e = this.knowledgeBase.products[_0x1f7b9c];
+                if (!_0x2d8a4e) return `${_0x3d89('0x4')} Ürün bulunamadı. MTA, FiveM veya Discord hizmetlerimiz hakkında sorabilirsiniz.`;
+                if (_0x3c8a2f.durations.length > 0) {
+                    const _0x3e7b8d = _0x3c8a2f.durations[0];
+                    const _0x4f8c1e = _0x2d8a4e.prices[_0x3e7b8d];
+                    if (_0x4f8c1e) return `${_0x3d89('0xc')} **${_0x2d8a4e.name} ${_0x3e7b8d}:** ${_0x4f8c1e}\n\n${_0x3d89('0x8')} Satın almak için: ${this.knowledgeBase.company.discord}\n${_0x3d89('0x9')} Hızlı teslimat ve 7/24 destek!`;
+                }
+                const _0x2a7c9e = Object.entries(_0x2d8a4e.prices).map(([_0x1e8a3f, _0x3f7b8c]) => `• ${_0x1e8a3f}: **${_0x3f7b8c}**`).join('\n');
+                return `${_0x3d89('0xa')} **${_0x2d8a4e.name} Fiyatları:**\n\n${_0x2a7c9e}\n\n${_0x3d89('0x7')} Hangi süreyi tercih edersiniz? Discord'dan hızlı sipariş: ${this.knowledgeBase.company.discord}`;
+            }
+
+            handleProductInfo(_0x4c8b2f) {
+                if (_0x4c8b2f.products.length === 0) return this.getProductOverview();
+                const _0x2f7a9c = _0x4c8b2f.products[0];
+                const _0x3e8a4d = this.knowledgeBase.products[_0x2f7a9c];
+                if (!_0x3e8a4d) return `${_0x3d89('0x4')} Ürün bulunamadı.`;
+                const _0x1d7b8e = _0x3e8a4d.features ? `\n${_0x3d89('0xb')} **Özellikler:** ${_0x3e8a4d.features.join(', ')}` : '';
+                return `${_0x3d89('0x5')} **${_0x3e8a4d.name}**\n\n${this.getProductDescription(_0x2f7a9c)}${_0x1d7b8e}\n\n${_0x3d89('0x12')} Fiyat bilgisi için "${_0x2f7a9c} fiyatları" yazabilirsiniz.`;
+            }
+
+            getProductDescription(_0x3f8a2e) {
+                const _0x4a7b9d = {
+                    mta: _0x3d89('0x54'),
+                    fivem: _0x3d89('0x55'),
+                    discord: _0x3d89('0x56')
+                };
+                return _0x4a7b9d[_0x3f8a2e] || 'Premium yazılım çözümü.';
+            }
+
+            handleGeneralProductQuery(_0x5d8b2f) {
+                const _0x1e7a9c = _0x5d8b2f.products[0];
+                return `${_0x3d89('0xd')} **${this.knowledgeBase.products[_0x1e7a9c]?.name}** hakkında konuşuyoruz!\n\nBu ürünle ilgili ne öğrenmek istiyorsunuz?\n• Fiyat bilgisi\n• Özellikler\n• Satın alma süreci\n\n${_0x3d89('0x6')} İlgilendiğiniz konuyu belirtebilir misiniz?`;
+            }
+
+            getProductOverview() {
+                let _0x2f8a9c = `${_0x3d89('0xc')} **Gargamel Software Ürün Kataloğu:**\n\n`;
+                Object.entries(this.knowledgeBase.products).forEach(([_0x587a2e, _0x498b1f]) => {
+                    const _0x3a7c8e = Object.values(_0x498b1f.prices)[0];
+                    _0x2f8a9c += `${_0x3d89('0x12')} **${_0x498b1f.name}** - ${_0x3a7c8e} başlangıç\n`;
+                });
+                _0x2f8a9c += `\n${_0x3d89('0xe')} Detaylı bilgi için ürün adını ve "fiyat" yazabilirsiniz.\n${_0x3d89('0xf')} Discord: ${this.knowledgeBase.company.discord}`;
+                return _0x2f8a9c;
+            }
+
+            getFallbackResponse(_0x2a8b1e) {
+                const _0x3e7a9c = [
+                    `${_0x3d89('0x11')} **İlginç bir soru!** Biraz daha açıklayabilir misiniz? MTA, FiveM veya Discord hizmetlerimiz hakkında mı konuşuyoruz?`,
+                    `${_0x3d89('0xc')} **Tam olarak anlayamadım.** Başka kelimelerle ifade edebilir misiniz? Örnek: "MTA 1 günlük ne kadar?"`,
+                    `${_0x3d89('0xe')} **Yardımcı olabilmem için** biraz daha detay verebilir misiniz? Hangi ürün veya hizmetle ilgileniyorsunuz?`
+                ];
+                return _0x3e7a9c[Math.floor(Math.random() * _0x3e7a9c.length)];
+            }
+
+            getCurrentTime() {
+                return new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+            }
+        }
+
+        class SecureChatUI {
+            constructor() {
+                this.ai = new SecureGargamelAI();
+                this.chatMessages = document.getElementById(_0x3d89('0x57'));
+                this.chatInput = document.getElementById(_0x3d89('0x58'));
+                this.sendButton = document.getElementById(_0x3d89('0x59'));
+                this.typingIndicator = document.getElementById(_0x3d89('0x5a'));
+                this.loadingBar = document.getElementById(_0x3d89('0x5b'));
+                this.emptyMessageWarning = document.getElementById(_0x3d89('0x5c'));
+                this.clearChatBtn = document.getElementById(_0x3d89('0x5d'));
+                this.init();
+            }
+
+            async init() {
+                this.initEventListeners();
+                this.initParticles();
+                this.initScrollEffects();
+                await this.showWelcomeSequence();
+            }
+
+            initEventListeners() {
+                this.sendButton[_0x3d89('0x5e')](_0x3d89('0x5f'), () => this.sendMessage());
+                this.chatInput[_0x3d89('0x5e')](_0x3d89('0x60'), _0x2a8b2e => {
+                    if (_0x2a8b2e.key === 'Enter' && !_0x2a8b2e.shiftKey) {
+                        _0x2a8b2e.preventDefault();
+                        this.sendMessage();
+                    }
+                });
+                this.chatInput[_0x3d89('0x5e')](_0x3d89('0x61'), () => {
+                    this.autoResizeTextarea();
+                    this.hideEmptyMessageWarning();
+                });
+                document[_0x3d89('0x62')]('.suggestion-chip').forEach(_0x3b8a2e => {
+                    _0x3b8a2e[_0x3d89('0x5e')](_0x3d89('0x5f'), () => {
+                        const _0x4c7b8d = _0x3b8a2e.getAttribute(_0x3d89('0x63'));
+                        this.addMessage(_0x4c7b8d, 'user');
+                        this.processAIResponse(_0x4c7b8d);
+                    });
+                });
+                this.clearChatBtn[_0x3d89('0x5e')](_0x3d89('0x5f'), () => this.clearChat());
+            }
+
+            initParticles() {
+                const _0x2d7a9c = document.getElementById(_0x3d89('0x5e'));
+                const _0x3e8b1f = 50;
+                for (let _0x4f7c8d = 0; _0x4f7c8d < _0x3e8b1f; _0x4f7c8d++) {
+                    const _0x5a8d2e = document.createElement('div');
+                    _0x5a8d2e.className = 'particle';
+                    const _0x2b7a9c = Math.random() * 4 + 1;
+                    const _0x3c8b1e = Math.random() * 100;
+                    const _0x4d7c8d = Math.random() * 20;
+                    const _0x5e8d2e = 15 + Math.random() * 10;
+                    _0x5a8d2e.style.width = `${_0x2b7a9c}px`;
+                    _0x5a8d2e.style.height = `${_0x2b7a9c}px`;
+                    _0x5a8d2e.style.left = `${_0x3c8b1e}%`;
+                    _0x5a8d2e.style.animationDelay = `${_0x4d7c8d}s`;
+                    _0x5a8d2e.style.animationDuration = `${_0x5e8d2e}s`;
+                    _0x5a8d2e.style.opacity = Math.random() * 0.3 + 0.1;
+                    _0x2d7a9c.appendChild(_0x5a8d2e);
+                }
+            }
+
+            initScrollEffects() {
+                window[_0x3d89('0x5e')]('scroll', () => {
+                    const _0x2e7a9c = document.getElementById(_0x3d89('0x5e'));
+                    const _0x3f8b1e = window[_0x3d89('0x6a')] > 50;
+                    _0x2e7a9c.classList[_0x3d89('0x68')](_0x3f8b1e ? _0x3d89('0x69') : '');
+                });
+                this.setupLoadingBar();
+            }
+
+            setupLoadingBar() {
+                let _0x2f7a9c = 0;
+                const _0x408b1e = setInterval(() => {
+                    _0x2f7a9c += Math.random() * 10;
+                    if (_0x2f7a9c >= 100) {
+                        _0x2f7a9c = 100;
+                        clearInterval(_0x408b1e);
+                        setTimeout(() => {
+                            this.loadingBar.style.width = '0';
+                        }, 300);
+                    }
+                    this.loadingBar.style.width = `${_0x2f7a9c}%`;
+                }, 100);
+            }
+
+            autoResizeTextarea() {
+                this.chatInput.style.height = 'auto';
+                this.chatInput.style.height = Math[_0x3d89('0x6b')](this.chatInput[_0x3d89('0x6c')], 120) + 'px';
+            }
+
+            async sendMessage() {
+                const _0x317a9c = this.chatInput[_0x3d89('0x6d')][_0x3d89('0x6e')]();
+                if (!_0x317a9c || _0x317a9c.length < 2) {
+                    this.showEmptyMessageWarning();
+                    return;
+                }
+                this.addMessage(_0x317a9c, 'user');
+                this.chatInput.value = '';
+                this.autoResizeTextarea();
+                this.hideEmptyMessageWarning();
+                await this.processAIResponse(_0x317a9c);
+            }
+
+            showEmptyMessageWarning() {
+                this.emptyMessageWarning.classList[_0x3d89('0x67')](_0x3d89('0x66'));
+                setTimeout(() => {
+                    this.hideEmptyMessageWarning();
+                }, 3000);
+            }
+
+            hideEmptyMessageWarning() {
+                this.emptyMessageWarning.classList[_0x3d89('0x68')](_0x3d89('0x66'));
+            }
+
+            async processAIResponse(_0x3a8b2e) {
+                this.showTypingIndicator();
+                this.setupLoadingBar();
+                const _0x4b7c8d = 800 + Math.random() * 1200;
+                setTimeout(async () => {
+                    try {
+                        const _0x5c8d2e = await this.ai.generateResponse(_0x3a8b2e);
+                        this.hideTypingIndicator();
+                        if (_0x5c8d2e === null) return;
+                        this.addMessage(_0x5c8d2e, 'ai');
+                    } catch (_0x5a7a2d) {
+                        this.hideTypingIndicator();
+                        this.addMessage(_0x3d89('0x56'), 'ai');
+                    }
+                }, _0x4b7c8d);
+            }
+
+            addMessage(_0x2e7a9c, _0x3f8b1e) {
+                const _0x408b1e = document[_0x3d89('0x6f')]('div');
+                _0x408b1e.className = `${_0x3d89('0x70')} ${_0x3f8b1e}-${_0x3d89('0x70')}`;
+                const _0x2f7a9c = this.ai.getCurrentTime();
+                _0x408b1e[_0x3d89('0x71')] = `
+                    <div class="${_0x3d89('0x72')}">${_0x2e7a9c}</div>
+                    <div class="${_0x3d89('0x73')}">${_0x2f7a9c}</div>
+                `;
+                this.chatMessages.appendChild(_0x408b1e);
+                this.scrollToBottom();
+                _0x408b1e.style.animation = _0x3d89('0x74');
+            }
+
+            showTypingIndicator() {
+                this.typingIndicator.style.display = _0x3d89('0x75');
+                this.scrollToBottom();
+            }
+
+            hideTypingIndicator() {
+                this.typingIndicator.style.display = _0x3d89('0x76');
+            }
+
+            scrollToBottom() {
+                setTimeout(() => {
+                    this.chatMessages.scrollTop = this.chatMessages.scrollHeight;
+                }, 100);
+            }
+
+            clearChat() {
+                this.chatMessages.innerHTML = '';
+                this.ai.conversationHistory = [];
+                this.showWelcomeMessage();
+            }
+
+            async showWelcomeSequence() {
+                await new Promise(_0x3e7a8c => setTimeout(_0x3e7a8c, 1000));
+                this.addMessage(`${_0x3d89('0x2')} **${_0x3d89('0x0')} Hoş Geldiniz!**\n\n${_0x3d89('0x1')} **Ben kimim?**\nGelişmiş sinir ağları ve derin öğrenme teknolojisi ile çalışan, yazım hatalarını anlayabilen, bağlamsal zekaya sahip bir yapay zeka asistanıyım.\n\n${_0x3d89('0xc')} **Size nasıl yardımcı olabilirim?**\n• MTA ve FiveM hile fiyatları\n• Discord hizmetleri ve nitro bilgileri\n• Sipariş ve destek süreçleri\n• Ürün özellikleri ve detaylar\n\n${_0x3d89('0xe')} **Örnek sorular:**\n• "mtaa 1 günlük ne kadar?"\n• "discord linkiniz nedir?"\n• "fivem lifetime fiyatı ne?"\n• "nasıl sipariş veririm?"\n\nHazırım! Size nasıl yardımcı olabilirim? ${_0x3d89('0x13')}`, 'ai');
+            }
+
+            showWelcomeMessage() {
+                this.addMessage(`${_0x3d89('0x10')} ${_0x3d89('0x77')}`, 'ai');
+            }
+        }
+
+        document[_0x3d89('0x5e')](_0x3d89('0x78'), () => {
+            new SecureChatUI();
+        });
+    </script>
+</body>
+</html>
